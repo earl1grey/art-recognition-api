@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    container_name: art_recognition_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artworks.db:/app/artworks.db
+    environment:
+      - PYTHONUNBUFFERED=1

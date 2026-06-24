@@ -20,6 +20,8 @@ The API stores artwork metadata, including title, author, style, location, descr
 - SQLite
 - pytest
 - Requests
+- Docker
+- Docker Compose
 
 ## Current Status
 
@@ -47,6 +49,7 @@ First project setup:
 - response schemas added for image analysis
 - import script for The Met Museum API added
 - duplicate artworks are skipped during import
+- Docker Compose setup added
 
 ## Run Locally
 
@@ -68,3 +71,11 @@ pytest
 ## Import Artworks from The Met API
 
 python -m scripts.import_from_met --query "van gogh" --limit 3
+
+## Run with Docker Compose
+
+docker compose up --build
+
+API will be available at:
+
+http://127.0.0.1:8000/docs
