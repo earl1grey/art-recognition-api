@@ -25,6 +25,8 @@ First project setup:
 - SQLite database connected
 - Artwork model added
 - endpoint for listing artworks added
+- endpoint for creating artwork records added
+- Pydantic schemas added for request and response validation
 
 ## Run Locally
 
@@ -36,3 +38,5 @@ uvicorn app.main:app --reload
 
 - `GET /health` — check if the API is running
 - `POST /analyze/` — upload an image for analysis
+- `GET /artworks/` — get all artworks
+- `POST /artworks/` — add a new artwork to the database
