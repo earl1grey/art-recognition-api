@@ -9,6 +9,7 @@ The goal of the project is to let a user upload an image of a painting and recei
 - Python
 - FastAPI
 - Uvicorn
+- Pillow
 
 ## Current Status
 
@@ -17,6 +18,8 @@ First project setup:
 - health-check endpoint added
 - image upload endpoint added
 - JPG and PNG validation added
+- basic image analysis added
+- image width, height, format and color mode are returned
 
 ## Run Locally
 

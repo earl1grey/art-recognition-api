@@ -1,5 +1,7 @@
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
+from app.services.image_service import get_image_info
+
 router = APIRouter(prefix="/analyze", tags=["analysis"])
 
 
@@ -15,9 +17,15 @@ async def analyze_image(file: UploadFile = File(...)):
 
     content = await file.read()
 
+    try:
+        image_info = get_image_info(content)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
     return {
         "filename": file.filename,
         "content_type": file.content_type,
         "size_bytes": len(content),
-        "message": "Image uploaded successfully",
+        "image": image_info,
+        "message": "Image analyzed successfully",
     }
