@@ -1,0 +1,23 @@
+# Art Recognition API
+
+Art Recognition API is a FastAPI project for analyzing artwork images.
+
+The goal of the project is to let a user upload an image of a painting and receive information about the artwork, such as title, author, period, description, and current location.
+
+## Tech Stack
+
+- Python
+- FastAPI
+- Uvicorn
+
+## Current Status
+
+First project setup:
+- FastAPI application created
+- health-check endpoint added
+
+## Run Locally
+
+```bash
+pip install -r requirements.txt
+uvicorn app.main:app --reload
