@@ -1,81 +1,116 @@
 # Art Recognition API
 
-Art Recognition API is a FastAPI project for analyzing artwork images.
+Art Recognition API is a FastAPI backend service for analyzing artwork images.
 
-The goal of the project is to let a user upload an image of a painting and receive information about the artwork, such as title, author, period, description, and current location.
+The user can upload an image of a painting, and the API compares it with artwork fingerprints stored in the local database. If a similar artwork is found, the service returns metadata such as title, author, year, style, current location, description, and source URL.
 
-The API now generates a simple average hash for uploaded images. This hash will be used later to compare an uploaded image with reference artworks stored in the database.
+The project also supports importing artwork metadata and reference image fingerprints from The Metropolitan Museum of Art Collection API.
 
-The API compares uploaded images with stored artwork fingerprints using Hamming similarity.
+## Features
 
-The API stores artwork metadata, including title, author, style, location, description and source URL.
+- Upload JPG and PNG images for analysis
+- Generate simple visual fingerprints for images
+- Store artwork metadata in SQLite
+- Match uploaded images with known artworks
+- Configure similarity threshold
+- Add artworks manually or with a reference image
+- Import artworks from The Met Museum API
+- Skip duplicate artworks during import
+- Run with Docker Compose
+- Basic API tests with pytest
 
 ## Tech Stack
 
 - Python
 - FastAPI
 - Uvicorn
-- Pillow
 - SQLAlchemy
 - SQLite
-- pytest
+- Pillow
 - Requests
+- pytest
 - Docker
 - Docker Compose
 
-## Current Status
+## Project Structure
 
-First project setup:
-- FastAPI application created
-- health-check endpoint added
-- image upload endpoint added
-- JPG and PNG validation added
-- basic image analysis added
-- image width, height, format and color mode are returned
-- SQLite database connected
-- Artwork model added
-- endpoint for listing artworks added
-- endpoint for creating artwork records added
-- Pydantic schemas added for request and response validation
-- image fingerprint generation added
-- image hash field added to artwork records
-- artwork records can now store image fingerprints
-- image hashes can now be compared
-- analyze endpoint returns the closest artwork from the database
-- basic API tests added
-- artwork records can be created directly from uploaded reference images
-- source URL field added for artwork records
-- configurable similarity threshold added
-- response schemas added for image analysis
-- import script for The Met Museum API added
-- duplicate artworks are skipped during import
-- Docker Compose setup added
+```text
+app/
+├── routers/
+│   ├── analyze.py
+│   └── artworks.py
+├── services/
+│   ├── image_service.py
+│   └── matching_service.py
+├── database.py
+├── main.py
+├── models.py
+└── schemas.py
+
+scripts/
+└── import_from_met.py
+
+tests/
+└── test_api.py
+```
 
 ## Run Locally
 
+```bash
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
+```
 
-## API Endpoints
+For Windows Git Bash:
 
-- `GET /health` — check if the API is running
-- `POST /analyze/` — upload an image and compare it with artworks from the database. Optional query parameter: `threshold`.
-- `GET /artworks/` — get all artworks
-- `POST /artworks/` — add a new artwork to the database
-- `POST /artworks/upload` — add a new artwork with a reference image
+```bash
+source .venv/Scripts/activate
+```
 
-## Tests
+API docs:
 
-pytest
-
-## Import Artworks from The Met API
-
-python -m scripts.import_from_met --query "van gogh" --limit 3
+```text
+http://127.0.0.1:8000/docs
+```
 
 ## Run with Docker Compose
 
+```bash
 docker compose up --build
+```
 
-API will be available at:
+API docs:
 
+```text
 http://127.0.0.1:8000/docs
+```
+
+## API Endpoints
+
+- GET /health - check if the API is running
+- GET /artworks/ - get all artworks
+- POST /artworks/ - add an artwork manually with an existing image hash
+- POST /artworks/upload - add an artwork with a reference image
+- POST /analyze/ - upload an image and compare it with artworks from the database
+
+## Import Artworks from The Met API
+
+```bash
+python -m scripts.import_from_met --query "van gogh" --limit 3
+```
+
+The script imports artwork metadata and reference image fingerprints from The Metropolitan Museum of Art Collection API.
+
+## Run Tests
+
+```bash
+pytest
+```
+
+## Current Status
+
+The project is an MVP. It can match uploaded images with artworks already stored in the database using a simple average hash algorithm.
+
+This approach works best when the uploaded image is close to the reference image. It is not a full machine learning recognition system yet.
