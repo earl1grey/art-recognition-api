@@ -46,6 +46,7 @@ First project setup:
 - configurable similarity threshold added
 - response schemas added for image analysis
 - import script for The Met Museum API added
+- duplicate artworks are skipped during import
 
 ## Run Locally
 

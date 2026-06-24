@@ -61,6 +61,13 @@ def import_from_met(query: str, limit: int) -> int:
 
             data = fetch_artwork(object_id)
             image_url = data.get("primaryImageSmall") or data.get("primaryImage")
+            source_url = data.get("objectURL")
+
+            if source_url:
+                existing_artwork = db.query(Artwork).filter(Artwork.source_url == source_url).first()
+
+                if existing_artwork:
+                    continue
 
             if not image_url:
                 continue
@@ -75,7 +82,7 @@ def import_from_met(query: str, limit: int) -> int:
                 style=data.get("classification"),
                 location=data.get("repository") or "The Metropolitan Museum of Art",
                 description=build_description(data),
-                source_url=data.get("objectURL"),
+                source_url=source_url,
                 image_hash=image_info["hash"],
             )
 
