@@ -12,6 +12,7 @@ router = APIRouter(prefix="/analyze", tags=["analysis"])
 @router.post("/")
 async def analyze_image(
     file: UploadFile = File(...),
+    threshold: float = 0.85,
     db: Session = Depends(get_db),
 ):
     allowed_types = ["image/jpeg", "image/png"]
@@ -39,12 +40,14 @@ async def analyze_image(
             "size_bytes": len(content),
             "image": image_info,
             "matched": False,
+            "similarity": None,
+            "threshold": threshold,
+            "artwork": None,
             "message": "No artworks found in database",
         }
 
     artwork = best_match["artwork"]
     similarity = best_match["similarity"]
-    threshold = 0.85
 
     return {
         "filename": file.filename,

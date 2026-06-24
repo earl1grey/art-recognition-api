@@ -42,6 +42,7 @@ First project setup:
 - basic API tests added
 - artwork records can be created directly from uploaded reference images
 - source URL field added for artwork records
+- configurable similarity threshold added
 
 ## Run Locally
 
@@ -51,7 +52,7 @@ uvicorn app.main:app --reload
 ## API Endpoints
 
 - `GET /health` — check if the API is running
-- `POST /analyze/` — upload an image for analysis
+- `POST /analyze/` — upload an image and compare it with artworks from the database. Optional query parameter: `threshold`.
 - `GET /artworks/` — get all artworks
 - `POST /artworks/` — add a new artwork to the database
 - `POST /artworks/upload` — add a new artwork with a reference image
