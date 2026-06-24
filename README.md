@@ -6,6 +6,8 @@ The goal of the project is to let a user upload an image of a painting and recei
 
 The API now generates a simple average hash for uploaded images. This hash will be used later to compare an uploaded image with reference artworks stored in the database.
 
+The API compares uploaded images with stored artwork fingerprints using Hamming similarity.
+
 ## Tech Stack
 
 - Python
@@ -32,6 +34,8 @@ First project setup:
 - image fingerprint generation added
 - image hash field added to artwork records
 - artwork records can now store image fingerprints
+- image hashes can now be compared
+- analyze endpoint returns the closest artwork from the database
 
 ## Run Locally
 

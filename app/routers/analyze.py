@@ -1,12 +1,19 @@
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from sqlalchemy.orm import Session
 
+from app.database import get_db
+from app.models import Artwork
 from app.services.image_service import get_image_info
+from app.services.matching_service import find_best_match
 
 router = APIRouter(prefix="/analyze", tags=["analysis"])
 
 
 @router.post("/")
-async def analyze_image(file: UploadFile = File(...)):
+async def analyze_image(
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+):
     allowed_types = ["image/jpeg", "image/png"]
 
     if file.content_type not in allowed_types:
@@ -22,10 +29,39 @@ async def analyze_image(file: UploadFile = File(...)):
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
 
+    artworks = db.query(Artwork).all()
+    best_match = find_best_match(image_info["hash"], artworks)
+
+    if best_match is None:
+        return {
+            "filename": file.filename,
+            "content_type": file.content_type,
+            "size_bytes": len(content),
+            "image": image_info,
+            "matched": False,
+            "message": "No artworks found in database",
+        }
+
+    artwork = best_match["artwork"]
+    similarity = best_match["similarity"]
+    threshold = 0.85
+
     return {
         "filename": file.filename,
         "content_type": file.content_type,
         "size_bytes": len(content),
         "image": image_info,
-        "message": "Image analyzed successfully",
+        "matched": similarity >= threshold,
+        "similarity": similarity,
+        "threshold": threshold,
+        "artwork": {
+            "id": artwork.id,
+            "title": artwork.title,
+            "author": artwork.author,
+            "year": artwork.year,
+            "style": artwork.style,
+            "location": artwork.location,
+            "description": artwork.description,
+        },
+        "message": "Artwork analysis completed",
     }
