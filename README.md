@@ -4,6 +4,8 @@ Art Recognition API is a FastAPI project for analyzing artwork images.
 
 The goal of the project is to let a user upload an image of a painting and receive information about the artwork, such as title, author, period, description, and current location.
 
+The API now generates a simple average hash for uploaded images. This hash will be used later to compare an uploaded image with reference artworks stored in the database.
+
 ## Tech Stack
 
 - Python
@@ -27,6 +29,7 @@ First project setup:
 - endpoint for listing artworks added
 - endpoint for creating artwork records added
 - Pydantic schemas added for request and response validation
+- image fingerprint generation added
 
 ## Run Locally
 
