@@ -38,6 +38,7 @@ First project setup:
 - image hashes can now be compared
 - analyze endpoint returns the closest artwork from the database
 - basic API tests added
+- artwork records can be created directly from uploaded reference images
 
 ## Run Locally
 
@@ -50,6 +51,7 @@ uvicorn app.main:app --reload
 - `POST /analyze/` — upload an image for analysis
 - `GET /artworks/` — get all artworks
 - `POST /artworks/` — add a new artwork to the database
+- `POST /artworks/upload` — add a new artwork with a reference image
 
 ## Tests
 
