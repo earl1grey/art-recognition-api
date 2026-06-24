@@ -30,6 +30,8 @@ First project setup:
 - endpoint for creating artwork records added
 - Pydantic schemas added for request and response validation
 - image fingerprint generation added
+- image hash field added to artwork records
+- artwork records can now store image fingerprints
 
 ## Run Locally
 

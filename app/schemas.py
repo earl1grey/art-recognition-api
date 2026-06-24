@@ -4,6 +4,7 @@ from pydantic import BaseModel
 class ArtworkCreate(BaseModel):
     title: str
     author: str
+    image_hash: str
     year: str | None = None
     style: str | None = None
     location: str | None = None
