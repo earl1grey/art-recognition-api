@@ -36,6 +36,7 @@ async def create_artwork_with_image(
     style: str | None = Form(None),
     location: str | None = Form(None),
     description: str | None = Form(None),
+    source_url: str | None = Form(None),
     db: Session = Depends(get_db),
 ):
     allowed_types = ["image/jpeg", "image/png"]
@@ -60,6 +61,7 @@ async def create_artwork_with_image(
         style=style,
         location=location,
         description=description,
+        source_url=source_url,
         image_hash=image_info["hash"],
     )
 

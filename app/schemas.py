@@ -9,6 +9,7 @@ class ArtworkCreate(BaseModel):
     style: str | None = None
     location: str | None = None
     description: str | None = None
+    source_url: str | None = None
 
 
 class ArtworkRead(ArtworkCreate):

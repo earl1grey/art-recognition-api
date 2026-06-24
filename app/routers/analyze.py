@@ -62,6 +62,7 @@ async def analyze_image(
             "style": artwork.style,
             "location": artwork.location,
             "description": artwork.description,
+            "source_url": artwork.source_url,
         },
         "message": "Artwork analysis completed",
     }

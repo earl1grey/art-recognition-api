@@ -14,4 +14,5 @@ class Artwork(Base):
     style: Mapped[str | None] = mapped_column(nullable=True)
     location: Mapped[str | None] = mapped_column(nullable=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    source_url: Mapped[str | None] = mapped_column(nullable=True)
     image_hash: Mapped[str] = mapped_column(nullable=False)

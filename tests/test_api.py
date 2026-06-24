@@ -42,6 +42,7 @@ def test_create_artwork():
             "style": "Test Style",
             "location": "Test Museum",
             "description": "Test description",
+            "source_url": "https://example.com/artwork",
         },
     )
 
@@ -51,6 +52,7 @@ def test_create_artwork():
     assert data["id"] == 1
     assert data["title"] == "Red Painting"
     assert data["author"] == "Test Author"
+    assert data["source_url"] == "https://example.com/artwork"
 
 
 def test_analyze_image_without_artworks():

@@ -8,6 +8,8 @@ The API now generates a simple average hash for uploaded images. This hash will 
 
 The API compares uploaded images with stored artwork fingerprints using Hamming similarity.
 
+The API stores artwork metadata, including title, author, style, location, description and source URL.
+
 ## Tech Stack
 
 - Python
@@ -39,6 +41,7 @@ First project setup:
 - analyze endpoint returns the closest artwork from the database
 - basic API tests added
 - artwork records can be created directly from uploaded reference images
+- source URL field added for artwork records
 
 ## Run Locally
 
