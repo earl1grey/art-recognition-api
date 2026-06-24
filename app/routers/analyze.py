@@ -3,13 +3,14 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import Artwork
+from app.schemas import AnalyzeResponse
 from app.services.image_service import get_image_info
 from app.services.matching_service import find_best_match
 
 router = APIRouter(prefix="/analyze", tags=["analysis"])
 
 
-@router.post("/")
+@router.post("/", response_model=AnalyzeResponse)
 async def analyze_image(
     file: UploadFile = File(...),
     threshold: float = 0.85,

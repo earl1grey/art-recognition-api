@@ -43,6 +43,7 @@ First project setup:
 - artwork records can be created directly from uploaded reference images
 - source URL field added for artwork records
 - configurable similarity threshold added
+- response schemas added for image analysis
 
 ## Run Locally
 
