@@ -10,6 +10,8 @@ The goal of the project is to let a user upload an image of a painting and recei
 - FastAPI
 - Uvicorn
 - Pillow
+- SQLAlchemy
+- SQLite
 
 ## Current Status
 
@@ -20,6 +22,9 @@ First project setup:
 - JPG and PNG validation added
 - basic image analysis added
 - image width, height, format and color mode are returned
+- SQLite database connected
+- Artwork model added
+- endpoint for listing artworks added
 
 ## Run Locally
 

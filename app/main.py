@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 
-from app.routers import analyze
+from app.database import Base, engine
+from app.routers import analyze, artworks
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Art Recognition API",
@@ -9,6 +12,7 @@ app = FastAPI(
 )
 
 app.include_router(analyze.router)
+app.include_router(artworks.router)
 
 
 @app.get("/health")
