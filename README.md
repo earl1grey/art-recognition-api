@@ -19,6 +19,7 @@ The API stores artwork metadata, including title, author, style, location, descr
 - SQLAlchemy
 - SQLite
 - pytest
+- Requests
 
 ## Current Status
 
@@ -44,6 +45,7 @@ First project setup:
 - source URL field added for artwork records
 - configurable similarity threshold added
 - response schemas added for image analysis
+- import script for The Met Museum API added
 
 ## Run Locally
 
@@ -61,3 +63,7 @@ uvicorn app.main:app --reload
 ## Tests
 
 pytest
+
+## Import Artworks from The Met API
+
+python -m scripts.import_from_met --query "van gogh" --limit 3
