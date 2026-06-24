@@ -15,9 +15,16 @@ The goal of the project is to let a user upload an image of a painting and recei
 First project setup:
 - FastAPI application created
 - health-check endpoint added
+- image upload endpoint added
+- JPG and PNG validation added
 
 ## Run Locally
 
 ```bash
 pip install -r requirements.txt
 uvicorn app.main:app --reload
+
+## API Endpoints
+
+- `GET /health` — check if the API is running
+- `POST /analyze/` — upload an image for analysis
